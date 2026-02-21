@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Riya Kumari — Portfolio</title>
+    <meta name="description" content="Animated portfolio of Riya Kumari — HTML, CSS & JS demo." />
+
+    <style>
+         :root {
+            --bg1: #0f172a;
+            /* deep navy */
+            --bg2: #0b1220;
+            /* darker */
+            --accent1: #7c3aed;
+            /* purple */
+            --accent2: #06b6d4;
+            /* cyan */
+            --glass: rgba(255, 255, 255, 0.06);
+            --card: rgba(255, 255, 255, 0.03);
+            --text: #e6eef8;
+            --muted: #9fb0c8;
+            --maxw: 1200px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            color: var(--text);
+            background: radial-gradient(600px 600px at 10% 10%, rgba(124, 58, 237, 0.12), transparent), radial-gradient(500px 500px at 90% 90%, rgba(6, 182, 212, 0.08), transparent), linear-gradient(180deg, var(--bg1), var(--bg2));
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: var(--maxw);
+            margin: 0 auto
+        }
+        /* Floating decorative shapes */
+        
+        .stage {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+        
+        .blob {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 40%;
+            filter: blur(60px);
+            opacity: 0.18;
+            transform: translate3d(0, 0, 0)
+        }
+        
+        .b1 {
+            background: linear-gradient(135deg, var(--accent1), transparent);
+            left: -80px;
+            top: -60px
+        }
+        
+        .b2 {
+            background: linear-gradient(135deg, var(--accent2), transparent);
+            right: -100px;
+            bottom: -80px
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+            position: relative;
+            z-index: 10
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5)
+        }
+        
+        nav {
+            display: flex;
+            gap: 18px
+        }
+        
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+        
+        nav a:hover {
+            color: var(--text);
+            transform: translateY(-2px)
+        }
+        /* Hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 32px;
+            align-items: center;
+            padding: 36px 0
+        }
+        
+        .hero-left {
+            padding: 28px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            border-radius: 16px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6)
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: clamp(26px, 4vw, 40px)
+        }
+        
+        .lead {
+            color: var(--muted);
+            margin-top: 10px
+        }
+        
+        .type {
+            color: var(--accent2);
+            font-weight: 700
+        }
+        
+        .cta {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            padding: 10px 16px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(8, 12, 30, 0.6);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px
+        }
+        
+        .outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: var(--muted)
+        }
+        /* Profile card */
+        
+        .profile {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 22px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center
+        }
+        
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+            transform: translateY(-16px)
+        }
+        
+        .badge {
+            background: var(--glass);
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 600
+        }
+        /* Sections */
+        
+        section {
+            margin-top: 32px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.02);
+            transition: transform .45s cubic-bezier(.2, .9, .3, 1), box-shadow .3s
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) rotateX(6deg);
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6)
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 999px;
+            overflow: hidden
+        }
+        
+        .skill-bar>i {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            transform-origin: left;
+            transition: width 1s cubic-bezier(.2, .9, .3, 1)
+        }
+        /* Projects */
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px
+        }
+        
+        .project {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px
+        }
+        
+        .project img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s ease
+        }
+        
+        .project .meta {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent);
+            padding: 8px 12px;
+            border-radius: 10px
+        }
+        
+        .project:hover img {
+            transform: scale(1.08) rotate(-1.2deg)
+        }
+        /* Contact */
+        
+        .contact {
+            display: flex;
+            gap: 18px
+        }
+        
+        .form {
+            flex: 1;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 18px;
+            border-radius: 12px
+        }
+        
+        .aside {
+            width: 260px;
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent)
+        }
+        
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: var(--text);
+            resize: vertical
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--muted);
+            text-align: center
+        }
+        /* Animations */
+        
+        @keyframes floaty {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg)
+            }
+            50% {
+                transform: translateY(-18px) translateX(8px) rotate(6deg)
+            }
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg)
+            }
+        }
+        
+        .b1,
+        .b2 {
+            animation: floaty 8s ease-in-out infinite
+        }
+        /* Typing */
+        
+        .typer {
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            vertical-align: bottom
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--text);
+            height: 1.1em;
+            margin-left: 6px;
+            animation: blink 1s steps(2, end) infinite
+        }
+        
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+        /* Scroll reveal */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .8s ease, transform .8s ease
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+        /* Responsive */
+        
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+            .projects {
+                grid-template-columns: 1fr
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+        
+        @media (max-width:560px) {
+            nav {
+                display: none
+            }
+            .grid {
+                grid-template-columns: 1fr
+            }
+            body {
+                padding: 20px
+            }
+            .avatar {
+                width: 110px;
+                height: 110px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">RK</div>
+                <div>
+                    <div style="font-weight:800">Riya Kumari</div>
+                    <div style="font-size:12px;color:var(--muted)">Frontend · UI Animations · JavaScript</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-left">
+                    <h1 class="reveal">Hello — I'm <span style="color:var(--accent1)">Riya</span>, a <span class="type typer" data-words='["Front-end Developer","UI Animator","Problem Solver"]'></span><span class="cursor" aria-hidden="true"></span></h1>
+                    <p class="lead reveal">I build delightful, accessible interfaces with smooth animations and thoughtful interactions. My focus: clarity, performance and micro-interactions that make products feel alive.</p>
+
+                    <div class="cta reveal">
+                        <a class="btn" href="#projects">See projects</a>
+                        <a class="outline" href="#contact">Hire me</a>
+                    </div>
+
+                    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+                        <div class="card" style="min-width:150px">✨ Clean code</div>
+                        <div class="card" style="min-width:150px">🎨 Smooth animations</div>
+                        <div class="card" style="min-width:150px">⚡ Performance-minded</div>
+                    </div>
+                </div>
+
+                <aside class="profile reveal">
+                    <div class="avatar">RK</div>
+                    <div style="text-align:center">
+                        <div style="font-weight:800">Riya Kumari</div>
+                        <div class="badge">Frontend Developer</div>
+                    </div>
+
+                    <div style="width:100%">
+                        <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--muted);font-size:13px;margin-top:8px">
+                            <span>Experience</span><span>1 yr+</span>
+                        </div>
+                        <div style="margin-top:10px">
+                            <div style="font-weight:700;font-size:13px;color:var(--muted)">Location</div>
+                            <div>Patna, India</div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section id="about" class="reveal">
+                <h2>About me</h2>
+                <div class="grid" style="margin-top:12px">
+                    <div class="card">
+                        <h3>Who am I?</h3>
+                        <p class="muted">A final-year BCA student who loves building animated, usable UI. I enjoy converting ideas into small interactive experiences using HTML, CSS and JavaScript.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>What I love</h3>
+                        <ul style="margin:0;padding-left:18px">
+                            <li>Micro-interactions & transitions</li>
+                            <li>Performance & accessibility</li>
+                            <li>Simple, maintainable code</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quick facts</h3>
+                        <p style="margin:0">Also: internship as admission counsellor, built "Beginners Hub" e-learning site (HTML/CSS/JS + PHP/MySQL)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="reveal">
+                <h2>Skills</h2>
+                <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+                    <div style="flex:1;min-width:220px" class="card">
+                        <h4>Frontend</h4>
+                        <p>HTML · CSS · JavaScript · Responsive Design</p>
+                        <div style="margin-top:8px">
+                            <div style="display:flex;justify-content:space-between"><small>HTML</small><small>95%</small></div>
+                            <div class="skill-bar" aria-hidden="true"><i style="width:95%;background:linear-gradient(90deg,var(--accent1),var(--accent2))"></i></div>
+                        </div>
+                        <div style="margin-top:8px">
+                            <div style="display:flex;justify-content:space-between"><small>CSS & Animations</small><small>88%</small></div>
+                            <div class="skill-bar"><i style="width:88%;background:linear-gradient(90deg,var(--accent2),var(--accent1))"></i></div>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;min-width:220px" class="card">
+                        <h4>Tools</h4>
+                        <p>Git · VSCode · Chrome DevTools</p>
+                        <div style="margin-top:8px">
+                            <div style="display:flex;justify-content:space-between"><small>JavaScript</small><small>80%</small></div>
+                            <div class="skill-bar"><i style="width:80%;background:linear-gradient(90deg,var(--accent1),var(--accent2))"></i></div>
+                        </div>
+
+                        <div style="margin-top:8px">
+                            <div style="display:flex;justify-content:space-between"><small>PHP & MySQL</small><small>60%</small></div>
+                            <div class="skill-bar"><i style="width:60%;background:linear-gradient(90deg,var(--accent2),var(--accent1))"></i></div>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;min-width:220px" class="card">
+                        <h4>Soft skills</h4>
+                        <ul style="margin:0;padding-left:18px">
+                            <li>Communication</li>
+                            <li>Problem Solving</li>
+                            <li>Teamwork</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="reveal">
+                <h2>Projects</h2>
+                <div class="projects" style="margin-top:12px">
+                    <div class="project card">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="E-learning screenshot">
+                        <div class="meta">
+                            <strong>Beginners Hub</strong>
+                            <div style="font-size:12px;color:var(--muted)">E-learning platform (HTML/CSS/JS, PHP/MySQL)</div>
+                        </div>
+                    </div>
+
+                    <div class="project card">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portfolio preview">
+                        <div class="meta">
+                            <strong>Animated Portfolio</strong>
+                            <div style="font-size:12px;color:var(--muted)">Interactive UI demo with animations</div>
+                        </div>
+                    </div>
+
+                    <div class="project card">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Internship work">
+                        <div class="meta">
+                            <strong>Admission Counselling App</strong>
+                            <div style="font-size:12px;color:var(--muted)">Simple UI for counselling workflow</div>
+                        </div>
+                    </div>
+
+                    <div class="project card">
+                        <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Microfinance mock">
+                        <div class="meta">
+                            <strong>Microfinance Mock</strong>
+                            <div style="font-size:12px;color:var(--muted)">Business mock for urban microfinance</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="reveal">
+                <h2>Contact</h2>
+                <div class="contact" style="margin-top:12px">
+                    <form class="form card" onsubmit="contactSubmit(event)">
+                        <label for="name">Name</label>
+                        <input id="name" required placeholder="Your name" />
+                        <label for="email" style="margin-top:10px">Email</label>
+                        <input id="email" type="email" required placeholder="you@example.com" />
+                        <label for="message" style="margin-top:10px">Message</label>
+                        <textarea id="message" rows="5" required placeholder="How can I help?"></textarea>
+                        <div style="margin-top:12px;display:flex;gap:10px">
+                            <button class="btn" type="submit">Send message</button>
+                            <button type="button" class="outline" onclick="copyEmail()">Copy email</button>
+                        </div>
+                    </form>
+
+                    <aside class="aside card">
+                        <div style="font-weight:800">Get in touch</div>
+                        <div style="color:var(--muted);margin-top:8px">Email: riyakumari0339@gmail.com</div>
+                        <div style="color:var(--muted);margin-top:8px">Phone: +91 91423 04607</div>
+                        <div style="margin-top:12px">
+                            <a class="btn" href="#" onclick="downloadResume(event)">Download CV</a>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            Built with ❤️ • HTML • CSS • JavaScript
+        </footer>
+    </div>
+
+    <script>
+        // Typing / looped words
+        (function() {
+            const el = document.querySelector('.typer');
+            const words = JSON.parse(el.getAttribute('data-words'));
+            let w = 0,
+                i = 0,
+                forward = true;
+
+            function tick() {
+                const word = words[w];
+                if (forward) {
+                    i++;
+                    el.textContent = word.slice(0, i);
+                    if (i === word.length) {
+                        forward = false;
+                        setTimeout(tick, 1000);
+                        return
+                    }
+                } else {
+                    i--;
+                    el.textContent = word.slice(0, i);
+                    if (i === 0) {
+                        forward = true;
+                        w = (w + 1) % words.length
+                    }
+                }
+                setTimeout(tick, 80);
+            }
+            tick();
+        })();
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, {
+            threshold: 0.12
+        });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Simple contact behaviour (doesn't send mail) — creates a mailto link
+        function contactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const subject = encodeURIComponent('Portfolio contact from ' + name);
+            const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+            window.location.href = `mailto:riyakumari0339@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function copyEmail() {
+            navigator.clipboard && navigator.clipboard.writeText('riyakumari0339@gmail.com');
+            alert('Email copied to clipboard');
+        }
+
+        function downloadResume(e) {
+            e.preventDefault();
+            // Create a small downloadable CV file on the fly
+            const text = `Riya Kumari\nFrontend Developer\nEmail: riyakumari0339@gmail.com\nPhone: +91 9142304607\nSkills: HTML, CSS, JS, PHP, MySQL`;
+            const blob = new Blob([text], {
+                type: 'text/plain'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Riya_Kumari_CV.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // Small flourish on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.skill-bar > i').forEach(i => {
+                const w = i.style.width;
+                i.style.width = '0%';
+                setTimeout(() => i.style.width = w, 300);
+            });
+        });
+    </script>
+</body>
+
+</html>
